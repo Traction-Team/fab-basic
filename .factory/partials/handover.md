@@ -2,7 +2,7 @@
 
 A finished build goes out for review by itself, so the developer never has to come back and ask for it. Decide first whether to hold it as a draft. Hold it when any of these is true for any plan the pull request lists:
 
-- `handover` is `draft` in `docs/factory.md`. This repository wants every build to wait for the developer's "done".
+- `handover` is `draft` in `docs/factory.md`, and the developer has not said "done" for this pull request. This repository wants every build to wait for that "done"; once it is given, this setting no longer holds the pull request.
 - The plan says so: a `**Review:** hold as draft — <reason>` line, which `plan-feature` writes for a spike, exploratory work, or a design the developer wants to see working before anyone reviews it.
 - The developer said so, in this session or in the prompt that started it ("keep it as a draft"), or the body carries a `**Held as draft:** <who>, <reason>` line. When the developer asks for a hold, write that line as the body's third line, so a later session or a plan that joins the pull request sees it, and remove it when the hold is released.
 - The build is not ready for anyone else's time: an accepted BLOCKER or a BROKEN QA finding is unfixed, the cold review did not complete, or a check still fails after its two fix attempts. A `block` verdict whose blockers the fix rounds closed, with a clean fix-only re-review, does not hold it.

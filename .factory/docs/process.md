@@ -2,7 +2,7 @@
 
 How work moves from an idea to merged code, and then to a release. One plan is one pull request, and a person keeps each decision that matters.
 
-`.factory/` is the factory. This doc is the process; the files in `.factory/workflows/` are its steps, installed as skills. Everything a repository decides for itself lives in one settings file, `docs/factory.md`, so this doc and the workflows read the same in every repository that uses them.
+`.factory/` is the factory. This doc is the process; the files in `.factory/workflows/` are its steps, which agents read in place: they are not installed as skills. Everything a repository decides for itself lives in one settings file, `docs/factory.md`, so this doc and the workflows read the same in every repository that uses them.
 
 `.factory/docs/` is a team-added top-level directory. Metafab allows one, and nothing in it installs as a skill. It travels with every import and every update, so the process stays one click from the roadmap.
 
@@ -64,11 +64,11 @@ People keep five decisions: what is next, the plan, each wave, "done" for a held
 
 ```text
 .factory/
-  factory.yaml                 factory name, pipeline, environments and required files (Metafab format 2)
+  factory.yaml                 factory name, pipeline, environments and required files (Metafab format 3)
   AGENTS.md                    standing instructions, the source of the root AGENTS.md block
   metafab.yaml                 tools and publishing; never copied by import
   docs/process.md              this file
-  workflows/<name>/SKILL.md    how work moves; installed as skills; each ends with an `End of <name>.` line
+  workflows/<name>.md          how work moves; read in place, never installed; each ends with an `End of <name>.` line
   skills/<name>/SKILL.md       reusable know-how, such as stacked pull requests
   partials/*.md                one procedure per environment, imported by the workflows and AGENTS.md
   templates/                   plan.md, plan-bug.md, feature.md, intake.md, intake-sighting.md, changelog.md, pr-body.md (Proof, Requested by, Checks, QA line), release-body.md
@@ -231,7 +231,7 @@ An Amp orb is the one place the selection is written for you: `.agents/setup` se
 
 ### The workspace
 
-- **An Amp orb.** One new thread per plan, each in its own orb, started with `create_thread` (`executor: orb`, `intent: parallel-work`). A fresh orb checks out the trunk and runs `.agents/setup`, so the skills are installed and nothing needs setting up by hand. The brief tells the worker to create the plan's branch from its base, then run `build-plan`. There is no worktree to remove: after the merge the orchestrator offers to archive the worker's thread.
+- **An Amp orb.** One new thread per plan, each in its own orb, started with `create_thread` (`executor: orb`, `intent: parallel-work`). A fresh orb checks out the trunk and runs `.agents/setup`, so the factory is built and nothing needs setting up by hand. The brief tells the worker to create the plan's branch from its base, then run `build-plan`. There is no worktree to remove: after the merge the orchestrator offers to archive the worker's thread.
 - **An Orca worktree.** `orca worktree create --repo <orca-repo> --base-branch origin/<trunk> --no-parent --setup run --agent <agent>`. `--setup run` runs the repository's Orca setup hook; when that hook is empty or failed, run the `setup` command by hand and say which. Orca names the branch `<git user>/<flattened name>`; the worker renames it to `<type>/<plan-file-stem>` before the claim. After the merge the orchestrator removes the worktree with `orca worktree rm`.
 - **A plain git worktree.** `git worktree add ../<repository directory name>-<branch with / as -> -b <branch> origin/<trunk>`. Run the `setup` command, then show the person the `cd` and the command that starts their harness. No setup hook ran, and the Orca board cannot see the worktree. After the merge the orchestrator removes it with `git worktree remove`.
 
@@ -252,7 +252,7 @@ An orb setup script must:
 - Unshallow the clone when it is shallow (`git rev-parse --is-shallow-repository` prints `true`, then `git fetch --unshallow origin`), because `build-plan` and `finish-plan` merge the base and that fails in a shallow clone.
 - Install dependencies with the repository's own command.
 - Build the CLI when the repository builds one.
-- Run `metafab build`, through the `metafab` setting, so every workflow is installed as a skill.
+- Run `metafab build`, through the `metafab` setting, so the root `AGENTS.md` block and the installed skills are current.
 
 The repository's `.gitignore` should ignore `.amp/portals/*`, which Amp writes into the checkout.
 

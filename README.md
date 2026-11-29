@@ -6,9 +6,11 @@ Plan, build and review one pull request at a time, with a person at each decisio
 
 The whole process is in [.factory/docs/process.md](.factory/docs/process.md): the words, the pipeline, claims, landing, features, stacking and releases.
 
-## Version 0.3.0 marks finished builds ready
+## Version 0.3.0 is breaking: workflows are plain files
 
-From 0.3.0, a build that is not held marks its pull request ready, waits for CI and the remote review bots, and ends with a brief that says whether it is ready to merge. Set `handover` to `draft` in `docs/factory.md` to keep every build a draft until the developer says done. [CHANGELOG.md](CHANGELOG.md) has the rest, including the new `patch` and `qa-branch` workflows.
+0.3.0 needs **Metafab 2.1.0** or later, which reads `format: 3` factories; `npx --yes @seasb/metafab` installs it. Metafab 2.0 refuses this factory. The workflows are now `.factory/workflows/<name>.md`: agents read them in place, from the Workflows table that `metafab build` writes into the root `AGENTS.md`, and they no longer install as skills. After updating, the next `metafab build` removes them from `.claude/skills/` and `.agents/skills/`; `stacked-prs` stays a skill.
+
+It also marks finished builds ready. From 0.3.0, a build that is not held marks its pull request ready, waits for CI and the remote review bots, and ends with a brief that says whether it is ready to merge. Set `handover` to `draft` in `docs/factory.md` to keep every build a draft until the developer says done. [CHANGELOG.md](CHANGELOG.md) has the rest, including the new `patch` and `qa-branch` workflows.
 
 ## Version 0.2.0 is breaking
 

@@ -41,21 +41,7 @@ What stays as the system prompt says: never print a secret, ask before productio
 
 ## Factory workflows
 
-Delivery work runs through these workflows. Each is installed as a skill. When a request matches a row, load that workflow and follow it; do not do the work freehand. If two rows match, say which you chose and why in one line. If none matches, answer directly.
-
-| Workflow | When to run it |
-|---|---|
-| `file-work` | A bug, idea, feedback, follow-up, spec gap, or any "we should...". Also every tooling problem and existing bug a build found, before its pull request merges |
-| `prioritise-roadmap` | "What's next", re-ordering the roadmap, reviewing intake or open questions |
-| `plan-feature` | "Plan <thing>", a roadmap line with no plan, or a bug too big for a bug plan |
-| `review-plan` | After writing plans, always in a new sub-agent. "Cold review this plan", "poke holes in this plan" |
-| `start-plan` | On `trunk`: "start the next plan", "pull the next chunk", "keep going", "what's ready". The orchestrator: one worker per plan, each in a workspace of its own |
-| `patch` | A direct request to change code that no plan covers yet and that fits patch's limits ("make X do Y", "fix this"). A request to change code that no other row matches is `patch` |
-| `build-plan` | On a feature branch, usually as a worker in its own workspace: "build docs/plans/<plan>.md". Ends ready for review unless held, with CI and remote review settled and a final brief |
-| `review-branch` | After any implementation, always in a new sub-agent. "Cold review this branch" |
-| `qa-branch` | After the review, when something a user sees or runs changed, always in a new sub-agent. "QA this branch" |
-| `finish-plan` | Any change to a pull request that claims a plan, once it is handed over, from any session: testing feedback, "update the PR", review comments, a review bot's threads, "restack", "done" |
-| `release` | Only when the `release` setting is `on`: "release", "deploy", "ship a hotfix". Standalone, so the pipeline never suggests it; it stops at once when `release` is `off` |
+Delivery work runs through the workflows in `.factory/workflows/`, one Markdown file each, listed with when to use them in the Workflows table below. They are not installed as skills. When a request matches a row, read that workflow's file and follow it; do not do the work freehand. If two rows match, say which you chose and why in one line. If none matches, answer directly.
 
 ## Publishing docs changes
 

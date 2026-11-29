@@ -12,7 +12,7 @@ git branch --show-current               # must print the new name
 ```
 
 <!-- factory:case orb -->
-An orb starts on the trunk. Your brief tells you to create the plan's branch first (`git fetch origin && git switch -c <type>/<plan-file-stem> <base>`), or to switch to one that already exists; do what it says, then take the case below that matches, usually case 3. The repository's setup already ran in the orb, so dependencies and the skills are ready.
+An orb starts on the trunk. Your brief tells you to create the plan's branch first (`git fetch origin && git switch -c <type>/<plan-file-stem> <base>`), or to switch to one that already exists; do what it says, then take the case below that matches, usually case 3. The repository's setup already ran in the orb, so dependencies and the factory build are ready.
 
 <!-- factory:case worktree -->
 `start-plan` created this worktree on the plan's branch, so there is no branch to rename. Run the setup setting from `docs/factory.md` once before your first check, and say in the brief that no setup hook ran. When it is empty, use the repository's install command from its README.

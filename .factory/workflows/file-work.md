@@ -1,5 +1,4 @@
 ---
-name: file-work
 description: Records a bug, idea, spec gap, feedback or build follow-up so it is not lost. It writes an intake note in the intake directory, a sighting when the note already exists, or adds to a plan that is not yet building, and can write a short bug plan when the fix is clear. It records and links work; it does not prioritise it, does not edit the roadmap, and does not build it. Use it for bug reports, proposed work, spec questions, and every tooling problem or existing bug a build found, before its pull request merges.
 ---
 
