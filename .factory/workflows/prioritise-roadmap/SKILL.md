@@ -52,3 +52,5 @@ Update the roadmap. Set `updated:` to today's date. Show the person what changed
 When `roadmap-max-lines` is set, the roadmap holds no more open lines than that number, and `check.mjs` fails past it. If the person adds more, say which lines wait and agree what to drop or merge before you write.
 
 Run `node .factory/scripts/check.mjs`. Then publish it, following "Publishing docs changes" in `AGENTS.md`, unless the person says otherwise.
+
+End of prioritise-roadmap.

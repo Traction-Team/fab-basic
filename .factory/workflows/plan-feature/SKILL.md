@@ -59,7 +59,7 @@ Create each plan with the name `plan-names` gives:
 - **`numbered`:** `<plans>/<round>.<NNN>-<slug>.md`, such as `1.014-publish-dry-run.md`. `<round>` is the planning round, which matches the major version the plans build towards; `<NNN>` numbers on from the highest plan in that round, and the first plan of a new round is `<round>.001`. Refer to a plan by its number, as in "Plan 1.014".
 - **`dated`:** `<plans>/YYYY-MM-DD-<slug>.md`, or `<plans>/YYYY-MM-DD-<code>-<n>-<slug>.md` when `features` is set.
 
-Name the slug for what the plan makes true, and copy the frontmatter from the template. Keep `status: draft` while you write.
+Name the slug for what the plan makes true, and copy the frontmatter from the template. Keep `status: draft` while you write. For a spike, exploratory work, or a design the developer wants to see working first, add `**Review:** hold as draft — <reason>` under **Verification and release**, so `build-plan` keeps its pull request a draft.
 
 - `title` is the pull request title: `<type>: <what becomes true>`, lowercase, no scope. With a code, it is `<type>: <CODE>-<n> <what becomes true>`.
 - `code` is the plan's code, `<CODE>-<n>`, when `features` is set and the plan belongs to a feature.
@@ -106,3 +106,5 @@ If the report does not end with a `VERDICT:` line, start a new reviewer once mor
 Add each plan to the roadmap as a checkbox line linking the plan, in the right section and order. If a line said "needs a plan", replace it. If a line linked an intake note, move the note's content and its sightings into the plan and delete the note and its sightings folder. Add each open question that blocks a plan to the roadmap's **Open questions** table.
 
 Run `node .factory/scripts/check.mjs`. After the person approves the plans, set each to `status: ready`; when `features` is set, set the feature doc to `status: building` and run `node .factory/scripts/feature.mjs <CODE> --write`, then read the generated table back to the person: it is the build order they approved. Publish everything as one docs change, following "Publishing docs changes" in `AGENTS.md`, unless the person says otherwise. Approving the plans is not approving the merge of a docs pull request: merge that only when the person has seen it and said to.
+
+End of plan-feature.

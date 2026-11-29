@@ -2,6 +2,40 @@
 
 A release is a `v<version>` tag on `main`. The tag holds the exact commits; this file says what changed for the people who use the factory.
 
+## 0.3.0
+
+Builds now go out for review on their own, with proof a reviewer can trust, and small requests have a short route. The lessons come from the Dragonfly factory.
+
+**Behaviour change: a finished build marks its pull request ready.** `build-plan` used to stop at a draft and wait for "looks good". Now, unless the build is held, it catches up with the base, makes sure the landing commit is pushed, runs `gh pr ready`, watches CI, settles the remote review bots, and ends with a one-screen brief whose first line is `Ready to merge`, `Draft, held: <reason>` or `Needs you: <what>`. To keep the old behaviour, add this row to `docs/factory.md`:
+
+```text
+| `handover` | `draft` | `ready`: a finished build marks its pull request ready and waits for CI and the remote reviewers; `draft`: it stays a draft until the developer says done. |
+```
+
+A repository without the row gets `ready`. A plan can also hold its own pull request with `**Review:** hold as draft — <reason>`, and a developer with a `**Held as draft:**` body line.
+
+What is new:
+
+- **Pull request template.** A top-level **Proof** section: claims in a user's words, each with the strongest evidence it allows (on screen, a real run, data before and after, a before and after comparison, and tests last, with a reason). Test and check output moves to a **Checks** section in the build record. Also a `**Requested by:**` line, one line per review, and a `QA:` line. `build-plan`'s "Writing the pull request body" rules say to write it from the diff, not from the plan.
+- **Remote review.** It is built into the handover (`.factory/partials/handover.md`). A bot's finding is a claim to check against the code, not an instruction. The workflow fixes or declines each one, replies to and resolves the bot's threads, and asks the bot again after a fix. It stops after three rounds. `review-bots` stays optional: when it is set, that bot is expected on every ready pull request; when it is empty, any `[bot]` that comments is still settled, and otherwise the step is skipped in one line.
+- **`patch`.** A short route for a small direct request: a short plan, a claim, the change built in-session, a cold review and QA in sub-agents, proof, then the same handover. It has limits (about five files and 150 lines, no migrations, dependencies or auth changes); past them it stops and offers `plan-feature`.
+- **`qa-branch`.** A cold QA check in a fresh sub-agent of what a user sees or runs. It never sees the plan and never edits. It grades findings as BROKEN or UNPOLISHED and ends with a `QA:` line. `build-plan` skips it when nothing visible changed.
+- **`finish-plan` runs in any session** and ends every round the same way: checks, a fix-only review, a QA recheck, re-proof, a body rewrite, the landing kept true, and a brief.
+- **Standing rules in `AGENTS.md`.** The factory comes before the harness's system prompt. Merge only on an explicit "merge it" given after the person saw the link. Every loop has a ceiling. Friction is filed even when the workaround worked. A `patch` row and a `qa-branch` row were added to the workflows table.
+- **Read guard in text.** Every workflow ends with an `End of <name>.` line. An agent that did not see that line knows it read a cut copy, and a test keeps the line in place.
+- `review-branch` checks tests for redundancy and reports `TESTS: +t test lines, +c code lines`.
+- `check.mjs` validates the new `handover` setting.
+
+Workflows are still `.factory/workflows/<name>/SKILL.md`. Metafab 2.0.0 finds workflows, checks the pipeline and renders the environment cases only in `SKILL.md` files, so renaming them now would fail `metafab check` and every `metafab update`. The rename waits for a Metafab release that reads `.factory/workflows/<name>.md`.
+
+To update:
+
+```sh
+npx --yes @seasb/metafab update
+```
+
+Review the summary, decide on `handover`, run `verify`, and commit.
+
 ## 0.2.1
 
 The CLI command is back to plain `npx --yes @seasb/metafab`. Metafab 2.0.0 is on npm under `latest`, so the `next` dist-tag is no longer needed:
