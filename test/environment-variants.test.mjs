@@ -150,8 +150,9 @@ test('no partial names a sub-agent or a model: both are settings', () => {
 
 test('the workflows import the partials where their procedure lives', () => {
   const imports = {
-    'build-plan': ['sub-agents', 'worker-setup'],
-    'finish-plan': ['sub-agents'],
+    'build-plan': ['sub-agents', 'worker-setup', 'handover', 'pr-images'],
+    'finish-plan': ['sub-agents', 'handover'],
+    patch: ['sub-agents'],
     'plan-feature': ['sub-agents'],
     'start-plan': ['workers', 'worker-cleanup'],
   };
@@ -163,6 +164,12 @@ test('the workflows import the partials where their procedure lives', () => {
         `${name} does not import partials/${partialName}.md`,
       );
     }
+  }
+});
+
+test('every workflow ends with its end marker, so a cut copy is visible', () => {
+  for (const name of readdirSync(WORKFLOWS)) {
+    assert.ok(workflow(name).trimEnd().endsWith(`End of ${name}.`), `${name} does not end with "End of ${name}."`);
   }
 });
 

@@ -142,3 +142,5 @@ Never squash, rebase or cherry-pick the fix onto the trunk instead: each puts a 
 ## Repairs
 
 A broken release branch is repaired by the `release-guide`'s own repair steps, run on the person's say-so. Never rewrite the release branch by hand, and never start a release from a history step 2 called broken.
+
+End of release.

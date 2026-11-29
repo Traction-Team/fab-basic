@@ -35,7 +35,7 @@ Never edit an existing intake note to say its problem happened again. Branches t
 | Work | Location |
 |---|---|
 | A bug | An intake note from `.factory/templates/intake.md`, `kind: bug` |
-| A tooling problem a build ran into: a check, test, script, setup step or CI job that failed or needed a workaround for a reason other than the code being built | An intake note with `kind: tooling` and `source:` set to the pull request. Say what failed, the exact command or error, the workaround used, and how often |
+| A tooling problem a build ran into: a check, test, script, setup step or CI job that failed or needed a workaround for a reason other than the code being built | An intake note with `kind: tooling` and `source:` set to the pull request. Say what failed, the exact command or error, the workaround used, and how often. File it even when the workaround worked: the next build will hit it too |
 | An existing bug a build found outside its own work, which a user or operator can hit | An intake note with `kind: bug` and `source:` set to the pull request |
 | A gap, contradiction or open question in a spec, when `specs` is set | An intake note with `kind: spec`, naming the spec file and section |
 | An idea, or a capability outside the current scope | An intake note with `kind: idea` |
@@ -65,3 +65,5 @@ Commit the files only in these cases:
 Otherwise, leave the files unstaged and say so. A bug plan can ride in the same pull request as its fix.
 
 Report the location you selected, the files you changed, and the next action. For urgent work, the next action is `start-plan` with "pull it now", which can take a bug plan straight to a build. Other work waits for the next `prioritise-roadmap` conversation.
+
+End of file-work.

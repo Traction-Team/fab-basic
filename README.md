@@ -2,9 +2,13 @@
 
 Plan, build and review one pull request at a time, with a person at each decision.
 
-`fab-basic` is a Metafab factory: a factory packaged for reuse. It files intake, orders the roadmap, plans a pull request, builds it, reviews it, and hands it over as a merge-safe draft. People keep five decisions: what is next, the plan, each wave, "done", and the merge.
+`fab-basic` is a Metafab factory: a factory packaged for reuse. It files intake, orders the roadmap, plans a pull request, builds it, reviews it, and hands it over as a merge-safe draft. People keep five decisions: what is next, the plan, each wave, "done" for a held draft, and the merge.
 
 The whole process is in [.factory/docs/process.md](.factory/docs/process.md): the words, the pipeline, claims, landing, features, stacking and releases.
+
+## Version 0.3.0 marks finished builds ready
+
+From 0.3.0, a build that is not held marks its pull request ready, waits for CI and the remote review bots, and ends with a brief that says whether it is ready to merge. Set `handover` to `draft` in `docs/factory.md` to keep every build a draft until the developer says done. [CHANGELOG.md](CHANGELOG.md) has the rest, including the new `patch` and `qa-branch` workflows.
 
 ## Version 0.2.0 is breaking
 
@@ -69,8 +73,8 @@ Review the summary, run `verify`, and commit. `docs/factory.md` is yours: the fa
 A release is a `v<version>` tag on `main`. Tag the commit and push the tag:
 
 ```sh
-git tag v0.2.1
-git push origin v0.2.1
+git tag v0.3.0
+git push origin v0.3.0
 ```
 
 Nothing is published to npm. The changes in each release are in [CHANGELOG.md](CHANGELOG.md).
