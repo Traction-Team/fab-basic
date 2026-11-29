@@ -1,5 +1,4 @@
 ---
-name: qa-branch
 description: Cold behaviour and polish check of what one branch changes for its users, always in a fresh sub-agent that did not write the code. It runs the app or the command, uses only the screens, commands or endpoints it is given as a person would, captures each changed state, and grades each finding as BROKEN or UNPOLISHED with the surface, the action and the evidence. It never edits, commits or pushes. build-plan and patch start it after the cold review. Use it for "QA this branch" or "check what this branch changes".
 ---
 

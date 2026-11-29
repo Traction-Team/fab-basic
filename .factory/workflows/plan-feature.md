@@ -1,5 +1,4 @@
 ---
-name: plan-feature
 description: Creates plans in the plans directory for a roadmap line, a spec section, or a large bug. One plan is one pull request, so work that needs several pull requests gets several plans, linked by needs; when features are on, they also get a feature code and a feature doc. Each plan defines its pull request title, dependencies, owned paths, and proof, and links the spec sections it implements. It probes for unscoped work, edge cases and failure paths and raises them with the person, and always runs a review-plan cold review in a fresh sub-agent before asking for approval. Use it for "plan <thing>", splitting work into pull requests, or a roadmap line that has no plan.
 ---
 
@@ -73,14 +72,14 @@ For the body, follow the template: the specs it implements, design, steps as che
 
 The review is not optional. Do not ask the person to approve the plans until a `review-plan` sub-agent has returned a verdict on them.
 
-<!-- factory:import ../../partials/sub-agents.md -->
+<!-- factory:import ../partials/sub-agents.md -->
 
 Start one **new** review sub-agent, as the sub-agents section says. Push the plans first when the sub-agent reads them from its own checkout, and tell it which ref to read them from; follow `docs-changes` for where they go: with `direct`, push to `trunk` when the person agrees; with `pull-request`, push to a docs branch.
 
 Do not review the plans yourself. Give it only this prompt:
 
 ```text
-Load the review-plan workflow and follow it. Return its report as your final message.
+Read `.factory/workflows/review-plan.md` and follow it. Return its report as your final message.
 
 Plans: <the plan files, as repo paths>.
 Serves: <the roadmap line, intake note or request>.
@@ -89,7 +88,7 @@ Specs: <the spec files and sections the plans link>.
 
 When `specs` is empty, leave the `Specs:` line out and say so.
 
-If the sub-agent cannot load skills, replace the first line with the body of `.factory/workflows/review-plan/SKILL.md` (without its frontmatter). Do not give the reviewer the conversation, your reasoning, or the person's answers: the plans must stand on their own, because the builder gets nothing more.
+Do not give the reviewer the conversation, your reasoning, or the person's answers: the plans must stand on their own, because the builder gets nothing more.
 
 If the report does not end with a `VERDICT:` line, start a new reviewer once more. If that also fails, tell the person the cold review did not complete and go on to step 5.
 

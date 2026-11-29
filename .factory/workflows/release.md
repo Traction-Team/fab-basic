@@ -1,5 +1,4 @@
 ---
-name: release
 description: Ships everything merged to the trunk since the last release, through a release pull request into the release branch. It works from the remote branches in any clone, checks the release branch's history is healthy, shows what ships and what it deploys, opens or reuses the release pull request, waits for its checks, merges it with a merge commit only after the person says go, then watches the deploys and reports them. It never merges on its own initiative, never squashes, and never rolls back. It is standalone, so the pipeline never suggests it, and it stops at once when the `release` setting is `off`. Use it to cut a release, deploy, or ship a hotfix.
 ---
 

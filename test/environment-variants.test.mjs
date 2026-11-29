@@ -16,7 +16,12 @@ const WORKFLOWS = join(FACTORY, 'workflows');
 
 const read = (file) => readFileSync(file, 'utf8');
 const partial = (name) => read(join(PARTIALS, `${name}.md`));
-const workflow = (name) => read(join(WORKFLOWS, name, 'SKILL.md'));
+const workflow = (name) => read(join(WORKFLOWS, `${name}.md`));
+/** The workflow names: one `<name>.md` file each, read in place and never installed. */
+const workflowNames = () => readdirSync(WORKFLOWS).map((entry) => {
+  assert.ok(entry.endsWith('.md'), `.factory/workflows/${entry} is not a <name>.md workflow file`);
+  return entry.slice(0, -'.md'.length);
+});
 
 /** The marker each case must carry: the text a preview for that value has to contain. */
 const CASES = {
@@ -59,22 +64,20 @@ function branches(text, where) {
   return { variable, cases };
 }
 
-/** Every installed skill file: the workflows and the skills the build copies. */
-function installedSkillFiles() {
-  const files = [];
-  for (const group of ['workflows', 'skills']) {
-    const dir = join(FACTORY, group);
-    for (const name of readdirSync(dir)) {
-      const file = join(dir, name, 'SKILL.md');
-      if (existsSync(file)) files.push(file);
-    }
+/** Every workflow file and every skill file the build copies. */
+function factoryTextFiles() {
+  const files = workflowNames().map((name) => join(WORKFLOWS, `${name}.md`));
+  const skills = join(FACTORY, 'skills');
+  for (const name of readdirSync(skills)) {
+    const file = join(skills, name, 'SKILL.md');
+    if (existsSync(file)) files.push(file);
   }
   return files;
 }
 
 test('the factory declares one harness per agent tool and one workspace per checkout source', () => {
   const text = read(join(FACTORY, 'factory.yaml'));
-  assert.match(text, /^format: 2$/m, 'factory.yaml must be format 2');
+  assert.match(text, /^format: 3$/m, 'factory.yaml must be format 3, for workflow files');
 
   const harness = /harness:\n(?:.*\n)*? {6}(opencode|claude|amp):/;
   assert.match(text, harness, 'env.harness is missing');
@@ -117,7 +120,7 @@ test('each case carries its own marker and none of the other cases markers', () 
 });
 
 test('a marker appears once, in its own partial, so a preview for another value cannot contain it', () => {
-  const files = [...readdirSync(PARTIALS).map((file) => join(PARTIALS, file)), ...installedSkillFiles()];
+  const files = [...readdirSync(PARTIALS).map((file) => join(PARTIALS, file)), ...factoryTextFiles()];
   const texts = new Map(files.map((file) => [file, read(file)]));
 
   for (const [name, { markers }] of Object.entries(CASES)) {
@@ -160,7 +163,7 @@ test('the workflows import the partials where their procedure lives', () => {
     const text = workflow(name);
     for (const partialName of names) {
       assert.ok(
-        text.includes(`<!-- factory:import ../../partials/${partialName}.md -->`),
+        text.includes(`<!-- factory:import ../partials/${partialName}.md -->`),
         `${name} does not import partials/${partialName}.md`,
       );
     }
@@ -168,13 +171,13 @@ test('the workflows import the partials where their procedure lives', () => {
 });
 
 test('every workflow ends with its end marker, so a cut copy is visible', () => {
-  for (const name of readdirSync(WORKFLOWS)) {
+  for (const name of workflowNames()) {
     assert.ok(workflow(name).trimEnd().endsWith(`End of ${name}.`), `${name} does not end with "End of ${name}."`);
   }
 });
 
 test('no workflow description names a harness, a workspace or a sub-agent', () => {
-  for (const name of readdirSync(WORKFLOWS)) {
+  for (const name of workflowNames()) {
     const description = /^description: (.*)$/m.exec(workflow(name))?.[1] ?? '';
     assert.ok(description.length > 0, `${name} has no description`);
     assert.ok(
@@ -197,7 +200,7 @@ test('the standing sub-agent rule is a three-case switch that imports nothing', 
 
 test('the agent-harnesses skill is gone and nothing in the factory refers to it', () => {
   assert.ok(!existsSync(join(FACTORY, 'skills', 'agent-harnesses')), 'the agent-harnesses skill still exists');
-  const files = [...installedSkillFiles(), ...readdirSync(PARTIALS).map((file) => join(PARTIALS, file))];
+  const files = [...factoryTextFiles(), ...readdirSync(PARTIALS).map((file) => join(PARTIALS, file))];
   for (const file of files) {
     assert.ok(!read(file).includes('agent-harnesses'), `${file.slice(FACTORY.length + 1)} refers to agent-harnesses`);
   }

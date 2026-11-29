@@ -1,5 +1,4 @@
 ---
-name: build-plan
 description: Builds one plan on the current feature branch, usually as the worker start-plan started in its own workspace, and carries its pull request until it is ready to merge. It claims the plan with a draft pull request, or adds it to the branch's open pull request, delegates implementation tasks to coding sub-agents, runs the checks, always runs the review-branch workflow in a fresh sub-agent and triages its findings, runs qa-branch when something a user sees or runs changed and the app can run, records proof seen on the running system, writes the landing commit and the pull request body from the diff, then marks the pull request ready unless it is held, watches CI and the remote reviewers, settles their threads, and ends with a one-screen brief. On the trunk it does not build; it sends the person to start-plan or patch. Use it for "build <plans>/<plan>.md". It never merges.
 ---
 
@@ -9,7 +8,7 @@ Manage one plan from the claim to a pull request that is ready to merge. Pass co
 
 You are usually a **worker**: `start-plan` started you with a short brief, in a workspace of its own. Stay thin. Do not read the source, the specs in depth, or the diff in full yourself; the sub-agents hold that context and it ends with them. Read the diff from git only when a later step needs it.
 
-<!-- factory:import ../../partials/sub-agents.md -->
+<!-- factory:import ../partials/sub-agents.md -->
 
 The current feature branch is where the plan is built. A plan usually gets its own pull request, but when the branch already has one, the plan joins it. Never build on the trunk.
 
@@ -36,7 +35,7 @@ node .factory/scripts/next.mjs --json                                  # inFligh
 
 If the body's first line says the branch is **Stacked on** a pull request but `baseRefName` is now `trunk`, the parent has merged: run *Restack after the parent merged* before anything else.
 
-<!-- factory:import ../../partials/worker-setup.md -->
+<!-- factory:import ../partials/worker-setup.md -->
 
 `start-plan` proved the trunk green before it started you, so do not run `verify` as a baseline.
 
@@ -111,7 +110,7 @@ Start this step as soon as step 4 ends, including when step 4 stopped on a failu
 Start one **new** review sub-agent, as the sub-agents section says. Do not review the branch yourself, and do not reuse a task or fix sub-agent: they know why the code is the way it is. Give it only this prompt:
 
 ```text
-Load the review-branch workflow and follow it. Return its report as your final message.
+Read `.factory/workflows/review-branch.md` and follow it. Return its report as your final message.
 
 Branch: <branch>. Worktree: <absolute path>. Base: <review base>.
 Scope: whole branch | fix commits since <sha>.
@@ -122,7 +121,7 @@ Proves: <the plan's proves line>.
 
 When `specs` is empty, leave the `Specs:` line out. The review base is `git merge-base <pull request base> HEAD` for step 1a, so the reviewer does not read commits the base gained since the branch was cut, and `<plan base sha>` for step 1b. The scope is `whole branch` for the first review of a plan's work and `fix commits since <pre-fix sha>` for every re-review after a fix round.
 
-If the sub-agent cannot load skills, replace the first line with the body of the `review-branch` workflow (without its frontmatter). **Do not give the reviewer the plan, your reasoning, or implementation difficulties.** It judges the branch from its diff and the short goal alone.
+**Do not give the reviewer the plan, your reasoning, or implementation difficulties.** It judges the branch from its diff and the short goal alone.
 
 If the report does not end with a `VERDICT:` line, start a new reviewer once more. If that also fails, put "cold review did not complete" at the top of the pull request body and continue to step 6.
 
@@ -145,7 +144,7 @@ Run this after step 6. Decide from this plan's own diff (`git diff <review base>
 - **Otherwise** start one **new** sub-agent on the review role, as the sub-agents section says, with only this prompt:
 
 ```text
-Load the qa-branch workflow and follow it. Return its report as your final message.
+Read `.factory/workflows/qa-branch.md` and follow it. Return its report as your final message.
 
 Branch: <branch>. Worktree: <absolute path>. Base: <review base>.
 Goal: <the plan title and the first sentence of its opening paragraph>.
@@ -199,7 +198,7 @@ Leave the workspace clean: `git status --porcelain` must print nothing.
 
 ## 10. Ready for review, then CI and the remote review
 
-<!-- factory:import ../../partials/handover.md -->
+<!-- factory:import ../partials/handover.md -->
 
 ## Catching up with the base
 
@@ -232,7 +231,7 @@ Check before handing over: could a developer who knows the codebase but not this
 
 Use one image per changed screen or state, and for a flow one per step, each captioned with the screen and the state. A screen that exists on the base shows its before and after.
 
-<!-- factory:import ../../partials/pr-images.md -->
+<!-- factory:import ../partials/pr-images.md -->
 
 ## Restack after the parent merged
 

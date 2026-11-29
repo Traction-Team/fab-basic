@@ -1,5 +1,4 @@
 ---
-name: finish-plan
 description: Carries a plan's pull request after build-plan or patch handed it over, in any session. It applies feedback and fixes through sub-agents, answers review comments from people, settles remote review-bot threads, restacks a stacked branch whose parent merged, and ends every round the same way, with the checks, a scoped re-review, the proof and the body rewritten for what changed, the landing kept true, and a one-screen brief. For a held draft, "done" marks it ready, watches CI and the remote reviewers and ends on the final brief. Use it for testing feedback, "update the PR", review comments, "looks good", "done", "land it", "restack", or a review bot's comments. It never merges.
 ---
 
@@ -9,7 +8,7 @@ The developer decides when the plan's pull request is complete, and a person mer
 
 This workflow runs in any session, not only the one that built the plan. Everything it needs is on the pull request: if this session did not build it, read the body, its build log and the plans its `**Plan:**` line lists first.
 
-<!-- factory:import ../../partials/sub-agents.md -->
+<!-- factory:import ../partials/sub-agents.md -->
 
 **Never** merge the pull request: only the person's explicit word, given after they saw the link, merges it, and approving the change in conversation is not that word. **Never** resolve a thread a person started.
 
@@ -73,6 +72,6 @@ End with the final brief. If the roadmap or the feature has more plans, run `nod
 
 "Catching up with the base" below is `build-plan`'s section of that name.
 
-<!-- factory:import ../../partials/handover.md -->
+<!-- factory:import ../partials/handover.md -->
 
 End of finish-plan.

@@ -2,7 +2,9 @@
 
 A release is a `v<version>` tag on `main`. The tag holds the exact commits; this file says what changed for the people who use the factory.
 
-## 0.3.0
+## 0.3.0 — breaking
+
+**Breaking: workflows are plain files, read in place.** This release needs **Metafab 2.1.0** or later, which reads `format: 3`; Metafab 2.0 refuses it. Each workflow moved from `.factory/workflows/<name>/SKILL.md` to `.factory/workflows/<name>.md` and lost its `name:` field. Workflows no longer install as skills: agents find them in the Workflows table that `metafab build` writes into the root `AGENTS.md` (file and when to use it, from each `description`) and read them in `.factory/`. The hand-written "Factory workflows" table in `.factory/AGENTS.md` is gone, and briefs that said "load the <name> workflow" now name its file. `stacked-prs` is still a skill.
 
 Builds now go out for review on their own, with proof a reviewer can trust, and small requests have a short route.
 
@@ -26,15 +28,14 @@ What is new:
 - `review-branch` checks tests for redundancy and reports `TESTS: +t test lines, +c code lines`.
 - `check.mjs` validates the new `handover` setting.
 
-Workflows are still `.factory/workflows/<name>/SKILL.md`. Metafab 2.0.0 finds workflows, checks the pipeline and renders the environment cases only in `SKILL.md` files, so renaming them now would fail `metafab check` and every `metafab update`. The rename waits for a Metafab release that reads `.factory/workflows/<name>.md`.
-
 To update:
 
 ```sh
-npx --yes @seasb/metafab update
+npx --yes @seasb/metafab update --to ^0.3.0
+npx --yes @seasb/metafab build
 ```
 
-Review the summary, decide on `handover`, run `verify`, and commit.
+`npx` must resolve Metafab 2.1.0 or later; a repository that pins `@seasb/metafab` in its `devDependencies` raises it to `^2.1.0` first. Review the summary: it lists eleven workflow files added and eleven `SKILL.md` workflows removed. The build then removes the installed workflow skills from `.claude/skills/` and `.agents/skills/`. Reword any local text that tells an agent to load a workflow as a skill, decide on `handover`, run `verify`, and commit.
 
 ## 0.2.1
 

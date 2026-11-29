@@ -1,6 +1,5 @@
 ---
-name: patch
-description: Builds a small change someone asked for directly, with no plan yet, in this session. It writes a short plan, asks only when the request leaves something open that changes what it would build, and otherwise states the plan and starts without waiting; it branches from the trunk, claims the plan with a draft pull request, makes the change itself, runs the checks, always runs the review-branch workflow in a fresh sub-agent, runs qa-branch when something a user sees or runs changed, records proof, and hands over as build-plan does. Only for changes inside its limits; anything bigger goes to plan-feature. Use it for a direct request to change code that no plan covers yet.
+description: Builds a small change someone asked for directly, with no plan yet, in this session. It writes a short plan, asks only when the request leaves something open that changes what it would build, and otherwise states the plan and starts without waiting; it branches from the trunk, claims the plan with a draft pull request, makes the change itself, runs the checks, always runs the review-branch workflow in a fresh sub-agent, runs qa-branch when something a user sees or runs changed, records proof, and hands over as build-plan does. Only for changes inside its limits; anything bigger goes to plan-feature. Use it for a direct request to change code that no plan covers yet; a request to change code that no other workflow matches is patch.
 ---
 
 # patch
@@ -11,7 +10,7 @@ A small change still gets a plan, a cold review, a pull request that claims the 
 
 The settings are read from `docs/factory.md`, as `build-plan` reads them.
 
-<!-- factory:import ../../partials/sub-agents.md -->
+<!-- factory:import ../partials/sub-agents.md -->
 
 ## Limits
 

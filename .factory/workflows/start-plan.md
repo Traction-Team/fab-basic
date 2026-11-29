@@ -1,5 +1,4 @@
 ---
-name: start-plan
 description: The orchestrator. It reads the ready plans from the roadmap and cuts them into waves whose owns paths do not collide when stacking is off, or into stacked chains when stacking is on, gets the person's approval, proves the trunk green once with setup then verify, and starts one worker per plan, which runs build-plan on the plan's branch in a workspace of its own. It does not watch the pull requests; on its next run it removes or archives the workspace of each merged plan, and cuts the next wave. It also answers what is ready, blocked and in flight. It never builds, marks a pull request ready, or merges. Use it on the trunk for "start the next plan", "pull the next chunk", "keep going", "run the queue", "start <plan>", or "what's ready".
 ---
 
@@ -77,7 +76,7 @@ Run the gate once, here, for the whole wave or chain:
 
 Then start one worker per approved plan.
 
-<!-- factory:import ../../partials/workers.md -->
+<!-- factory:import ../partials/workers.md -->
 
 **Do not follow a worker.** Do not open its workspace or thread and do not read its terminal or transcript to see how it is going. Its fresh context is the reason it builds the plan well.
 
@@ -89,7 +88,7 @@ When the workers are started, go to step 6 and report. Do not watch the pull req
 
 On a later run ("keep going", "start the next plan"):
 
-<!-- factory:import ../../partials/worker-cleanup.md -->
+<!-- factory:import ../partials/worker-cleanup.md -->
 
 `build-plan` already wrote the landing commit on the branch, so the merge leaves nothing to write on `trunk`. For each merged pull request:
 

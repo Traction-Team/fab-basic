@@ -1,5 +1,4 @@
 ---
-name: review-branch
 description: Cold code review of one branch, always in a fresh sub-agent that did not write the code. It reads the diff against a base and the specs it implements, reads every changed file in full, grades each defect as a BLOCKER, RISK or NOTE with a concrete failure and file:line, and returns one short report with a coverage count and a verdict. It never edits, commits or pushes. build-plan and finish-plan start it after implementation. Use it for "review-branch", "cold review this branch", or "review the fix commits since <sha>".
 ---
 
